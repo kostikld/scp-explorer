@@ -1,0 +1,9 @@
+[versions]
+junit = "4.13.2"
+jsch = "2.28.6"
+testcontainers = "2.0.5"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+jsch = { module = "com.github.mwiede:jsch", version.ref = "jsch" }
+testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <rect width="80" height="80" rx="16" fill="#243A5E"/>
+  <!-- cloud -->
+  <path d="M62.5 30.5a8.5 8.5 0 0 0-8-6 8.9 8.9 0 0 0-8.6 6.4 6.8 6.8 0 0 0 .9 13.6h15.1a6.5 6.5 0 0 0 .6-14z" fill="#4E9AD8"/>
+  <!-- folder -->
+  <path d="M12 44h30v20H12z" fill="#D69A4A"/>
+  <path d="M12 44h10l3 4h17v3H12z" fill="#B9803A"/>
+  <!-- down arrow from cloud to folder -->
+  <path d="M55 46l8-8 2.5 2.5-5 5h7.5v3H60.5l5 5-2.5 2.5-8-8z" fill="#7FC97F" transform="translate(-2 4)"/>
+</svg>

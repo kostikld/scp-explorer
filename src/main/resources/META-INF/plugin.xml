@@ -1,0 +1,46 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>org.kavo.sftpexplorer</id>
+
+    <!-- Public plugin name should be written in Title Case.
+     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>SFTP Explorer</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/kvantsovoitau">Kanstantsin Voitau</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        A BigDataTools-style SFTP file manager inside the IDE: browse remote servers in a tool
+        window, open and edit remote files with normal editor tabs (&#8984;S saves back to the server;
+        the IDE's autosave never uploads behind your back),
+        drag &amp; drop, rename, delete, download and diff.<br><br>
+        <b>Keeps its own connection list</b> (Add Server / Edit Server, passwords in the IDE password
+        safe), and can <b>import the servers of the "SFTP Uploader" plugin</b> with one click of
+        <i>Import from SFTP Uploader</i> &mdash; a one-time copy of the profile and its password, so
+        either plugin works on its own and neither writes the other's settings.
+        ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <idea-version since-build="233"/>
+    <!-- Platform module only: this plugin loads in any JetBrains IDE. -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- If the plugin is published on JetBrains Marketplace, errors reported by users are available on the plugin page.
+             See https://plugins.jetbrains.com/docs/marketplace/error-handler.html#developers-side for details. -->
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
+        <toolWindow id="SFTP Explorer" anchor="right"
+                    factoryClass="org.kavo.sftpexplorer.ui.SftpExplorerToolWindowFactory"
+                    icon="/icons/toolWindowSftpExplorer.svg"/>
+        <virtualFileSystem key="sftp" implementationClass="org.kavo.sftpexplorer.vfs.SftpFileSystem"/>
+        <fileDocumentSynchronizationVetoer implementation="org.kavo.sftpexplorer.vfs.SftpAutoSaveVetoer"/>
+        <notificationGroup id="SFTP Explorer" displayType="BALLOON" isLogByDefault="true"/>
+    </extensions>
+
+</idea-plugin>

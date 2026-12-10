@@ -1,0 +1,72 @@
+<application>
+  <component name="SftpUploaderSettings">
+    <option name="credentials">
+      <list>
+        <CredentialsProfile>
+          <option name="id" value="6ade21ae-c7a9-43d6-9364-b314098083f9" />
+          <option name="name" value="netcrk" />
+          <option name="username" value="netcrk" />
+        </CredentialsProfile>
+      </list>
+    </option>
+    <option name="folders">
+      <list>
+        <option value="CI" />
+        <option value="PROD" />
+      </list>
+    </option>
+    <option name="servers">
+      <list>
+        <ServerProfile>
+          <option name="actions">
+            <list>
+              <ServerAction>
+                <option name="command" value="date" />
+                <option name="id" value="8f01bc9f-5fec-4577-a7f9-506e4837508a" />
+                <option name="name" value="date" />
+              </ServerAction>
+            </list>
+          </option>
+          <option name="credentialsId" value="6ade21ae-c7a9-43d6-9364-b314098083f9" />
+          <option name="host" value="10.122.24.161" />
+          <option name="id" value="0100edaa-797b-45bd-87c1-92efa7b1f4b1" />
+          <option name="mappings">
+            <list>
+              <PathMapping>
+                <option name="localPath" value="jbssCBM/jbss-cbm-impl/target/classes" />
+                <option name="remotePath" value="/u02/app/APP-INF/classes" />
+              </PathMapping>
+            </list>
+          </option>
+          <option name="name" value="dev161" />
+          <option name="sshDir" value="/u02/app" />
+          <option name="useRsync" value="true" />
+          <option name="username" value="netcrk" />
+        </ServerProfile>
+        <ServerProfile>
+          <option name="credentialsId" value="" />
+          <option name="folder" value="CI" />
+          <option name="host" value="10.122.27.179" />
+          <option name="id" value="da9f3ebb-98d7-4e04-ae86-1274bb485ae3" />
+          <option name="name" value="ci179" />
+          <option name="port" value="2222" />
+          <option name="username" value="root" />
+        </ServerProfile>
+        <ServerProfile>
+          <option name="basePath" value="/Volumes/development/workspace/hf" />
+          <option name="folder" value="PROD" />
+          <option name="host" value="example.invalid" />
+          <option name="id" value="local" />
+          <option name="name" value="localhost" />
+          <option name="type" value="LOCAL" />
+          <option name="username" value="ignored" />
+        </ServerProfile>
+        <ServerProfile>
+          <option name="id" value="broken-1" />
+          <option name="name" value="no host" />
+        </ServerProfile>
+      </list>
+    </option>
+    <option name="settingsVersion" value="3" />
+  </component>
+</application>
