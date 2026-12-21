@@ -1,6 +1,6 @@
 import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
 
-rootProject.name = "sftp-browser"
+rootProject.name = "scp-explorer"
 
 pluginManagement {
     plugins {

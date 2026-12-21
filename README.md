@@ -45,6 +45,28 @@ GoLand, …) and never declares a dependency on the uploader plugin:
   buffers a huge remote file for save-back.
 - All remote I/O runs on background threads with progress and cancellation — never on the UI thread.
 
+## Opening from another plugin (API)
+
+`SftpExplorerOpenApi` opens a server — and optionally a path on it — in the tool window:
+
+```kotlin
+val api = SftpExplorerOpenApi.getInstance()
+api.open(
+    SftpOpenRequest(
+        host = "10.0.0.8", username = "deploy", password = "…", // or SftpOpenRequest.parse("sftp://deploy@10.0.0.8")
+        path = "/srv/app/config.yaml",
+        openFile = true,                       // false/absent: the file is only selected
+    ),
+) { outcome -> /* EDT callback: OpenedFile / SelectedFile / OpenedDirectory / … */ }
+```
+
+`path` may be a directory (the browser drills into it) or a file (its folder opens; the file is
+selected, or opened in an editor when `openFile` is true). When the path does not exist, a
+notification is shown and the closest existing parent directory is opened. The endpoint
+(host + port + username) identifies a row of the plugin's own server list: an existing row is
+reused and its stored password is updated only when the request carries one; an unknown endpoint
+creates a new server and stores the password in the IDE PasswordSafe under this plugin's key.
+
 ## Requirements
 
 - Any JetBrains IDE based on platform **2023.3 or newer** (`since-build 233`).
@@ -123,6 +145,6 @@ src/main/kotlin/org/kavo/sftpexplorer/
 
 1. Update `CHANGELOG.md` and bump `version` in `gradle.properties`.
 2. `./gradlew verifyPlugin buildPlugin`.
-3. Upload `build/distributions/sftp-browser-<version>.zip` to
+3. Upload `build/distributions/scp-explorer-<version>.zip` to
    [JetBrains Marketplace](https://plugins.jetbrains.com/) (or `./gradlew publishPlugin` with
    `JB_MARKETPLACE_TOKEN` set).

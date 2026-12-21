@@ -230,6 +230,36 @@ class SftpExplorerPanel(private val project: Project, private val toolWindow: To
     /** The drilled-in directory itself: the action target while the root row is hidden. */
     val rootedDirFile: VirtualFile? get() = rootedDir
 
+    /**
+     * Shows [dir] in the browser: inside a drilled-in view it is revealed (and expanded) there,
+     * otherwise it becomes the new root — the same effect as double-clicking its row.
+     * Entry point for the programmatic API; EDT only.
+     */
+    fun openDirectoryInBrowser(dir: VirtualFile) {
+        val rooted = rootedDir
+        if (rooted != null && rooted.path == dir.path) return
+        if (rooted != null) {
+            val relative = segmentsUnder(SftpPaths.remoteOf(rooted.path), SftpPaths.remoteOf(dir.path))
+            if (relative != null) {
+                if (relative.isNotEmpty()) {
+                    revealFrom(treeModel.root as DefaultMutableTreeNode, rooted.path, relative)
+                    (selectedNode() as? FileNode)
+                        ?.takeIf { it.file.path == dir.path }
+                        ?.let { tree.expandPath(TreePath(it.path)) }
+                }
+                return
+            }
+        }
+        reRootTo(dir)
+    }
+
+    /** Opens a server in the browser: drills into its start directory, like double-clicking its row. */
+    fun openServer(connectionId: String) {
+        val node = findConnectionNode(connectionId) as? ConnectionTreeNode
+        selectConnection(connectionId)
+        if (node != null) openConnectionAsRoot(node)
+    }
+
     /** Makes [dir] the new tree root: its children become the top-level rows. */
     private fun reRootTo(dir: VirtualFile) {
         val current = rootedDir

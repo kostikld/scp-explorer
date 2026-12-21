@@ -1,9 +1,9 @@
 # AGENTS.md
-FOLLOW RULES FROM ./internal/AGENTS.md with highest priority!!!! 
+FOLLOW RULES FROM ./internal/AGENTS.md with the highest priority!!!! 
 
 IntelliJ Platform plugin in Kotlin ("SFTP Explorer", id `org.kavo.sftpexplorer`): a read/write
 `sftp://` virtual file system plus a tool window. Single Gradle module. Note the naming split: repo
-and artifact are `sftp-browser`, but code lives in package `org.kavo.sftpexplorer` — don't "fix" it.
+and artifact are `scp-explorer`, but code lives in package `org.kavo.sftpexplorer` — don't "fix" it.
 
 ## Commands
 
@@ -16,7 +16,7 @@ and artifact are `sftp-browser`, but code lives in package `org.kavo.sftpexplore
   regions; the build then falls back to a locally installed IDE
   (`-PverifierIde=/path/to/IDE.app/Contents`, default `~/Applications/IntelliJ IDEA.app/Contents`).
 - `./gradlew runIde` — sandbox IDE; sandbox log at `.intellijPlatform/sandbox/*/*/log/idea.log`.
-- `./gradlew buildPlugin` → `build/distributions/sftp-browser-<version>.zip`. `publishPlugin` reads
+- `./gradlew buildPlugin` → `build/distributions/scp-explorer-<version>.zip`. `publishPlugin` reads
   `JB_MARKETPLACE_TOKEN` (CI release uses the default `PUBLISH_TOKEN`).
 - Single test: `--tests org.kavo.sftpexplorer.vfs.SftpPathsTest`. No linter/formatter configured.
 

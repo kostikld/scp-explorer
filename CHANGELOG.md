@@ -6,6 +6,14 @@
 
 ### Added
 
+- **Programmatic open API** (`org.kavo.sftpexplorer.api.SftpExplorerOpenApi`): other plugins or
+  scripts can hand the explorer a server (host/IP or `sftp://` URL, username, optional password)
+  plus an optional absolute remote path and an `openFile` flag. The tool window opens showing that
+  server; a directory path is drilled into, a file path opens its folder and selects the file (or
+  opens it in an editor when `openFile` is true), and a missing path shows a notification and opens
+  the closest existing parent directory instead. The endpoint identifies a row of the plugin's own
+  server list: an existing server is reused (password updated only when one is provided), otherwise
+  a new one is created and its password stored in the IDE PasswordSafe under this plugin's key.
 - **Drill-in navigation**: Enter, ⌘↓ or a double-click on a directory in the SFTP Explorer tree now
   opens it as the new tree root (a server node opens its start directory). The right arrow and the
   expander triangles keep expanding in place as before. *Go to Parent* (toolbar button, ⌘↑, also in
